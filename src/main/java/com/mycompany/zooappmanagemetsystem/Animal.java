@@ -10,11 +10,33 @@ package com.mycompany.zooappmanagemetsystem;
  */
 public class Animal {
     
-    String name;
-    String species;
-    
-    public void makeSound()
-    {
-        System.out.println("animal makes sound");
+    private String name;
+    private String species;
+
+    // Constructor
+    public Animal(String name, String species) {
+        this.name = name;
+        this.species = species;
+    }
+
+    // Getter for name
+    public String getName() {
+        return name;
+    }
+
+    // Getter for species
+    public String getSpecies() {
+        return species;
+    }
+
+    // Animal sound (default)
+    public void makeSound() {
+        System.out.println("This animal makes a sound.");
+    }
+
+    // Display animal information
+    public void displayInfo() {
+        System.out.println("Name: " + name + " \n" +
+                " Species: " + species);
     }
 }

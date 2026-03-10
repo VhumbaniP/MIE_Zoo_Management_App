@@ -9,5 +9,8 @@ package com.mycompany.zooappmanagemetsystem;
  * @author STUDIO 19-01
  */
 public class Lion extends Animal {
-    
+
+    public Lion(String name, String species) {
+        super(name, species);
+    }
 }
