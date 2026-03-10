@@ -37,6 +37,6 @@ public class Animal {
     // Display animal information
     public void displayInfo() {
         System.out.println("Name: " + name + " \n" +
-                " Species: " + species);
+                "Species: " + species);
     }
 }

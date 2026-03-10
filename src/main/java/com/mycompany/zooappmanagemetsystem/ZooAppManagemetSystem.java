@@ -4,6 +4,7 @@
 
 package com.mycompany.zooappmanagemetsystem;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
@@ -12,29 +13,126 @@ import java.util.Scanner;
  */
 public class ZooAppManagemetSystem {
 
+    static ArrayList<Animal> animals = new ArrayList<>();
+    static Scanner scanner = new Scanner(System.in);
+
     public static void main(String[] args) {
-        
-        String name;
-        String species;
-        
-        System.out.println("Welcome to the Zoo Management System \n"
-                + "1. View Animals \n"
-                + "2. Add Animal \n"
-                + "3. Search Animal \n"
-                + "4. Exit ");
-        
-        Scanner kb = new Scanner(System.in);
-        
-        
-        System.out.println("Enter animal name: ");
-        name = kb.next();
-        
-        System.out.println("Enter animal species: ");
-        species = kb.next();
-        
-        
-        
-        
-        
+
+        int choice = 0;
+
+        do {
+            System.out.println("\nWelcome to the Zoo Management System");
+            System.out.println("1. View Animals");
+            System.out.println("2. Add Animal");
+            System.out.println("3. Search Animal");
+            System.out.println("4. Exit");
+            System.out.print("Choose an option: ");
+
+            try {
+
+
+                choice = scanner.nextInt();
+                scanner.nextLine();
+
+                switch (choice) {
+
+                    case 1:
+                        viewAnimals();
+                        break;
+
+                    case 2:
+                        addAnimal();
+                        break;
+
+                    case 3:
+                        searchAnimal();
+                        break;
+
+                    case 4:
+                        System.out.println("Exiting program...");
+                        break;
+
+                    default:
+                        System.out.println("Invalid choice!");
+                }
+            } catch (Exception e) {
+
+                System.out.println("Invalid input. Please enter a number.");
+                scanner.nextLine(); // clears bad input
+
+            }
+
+
+        } while (choice != 4);
+    }// main method ended
+
+    //viewing the animals
+    public static void viewAnimals() {
+
+        if (animals.isEmpty()) {
+            System.out.println("No animals in the zoo.");
+        } else {
+            System.out.println("Animals\n");
+            System.out.println("-------------------");
+
+            for (Animal animal : animals) {
+                System.out.println("\n");
+                animal.displayInfo();
+            }
+        }
+
     }
-}
+
+    // Add Animal
+    public static void addAnimal() {
+
+        System.out.print("Enter animal name: ");
+        String name = scanner.nextLine();
+
+        System.out.print("Enter animal type (Lion/Elephant/Bird): ");
+        String type = scanner.nextLine();
+
+        Animal animal ;
+
+        if (type.equalsIgnoreCase("Lion")) {
+            animal = new Lion(name, type);
+        } else if (type.equalsIgnoreCase("Elephant")) {
+            animal = new Elephant(name, type);
+        } else if (type.equalsIgnoreCase("Bird")) {
+            animal = new Bird(name, type);
+        } else {
+            animal = new Animal(name, type);
+        }
+
+        animals.add(animal);
+
+        System.out.println("Animal added successfully!");
+
+    }
+
+    // Search Animal
+    public static void searchAnimal() {
+
+        System.out.print("Enter animal name to search: ");
+        String name = scanner.nextLine();
+
+        boolean found = false;
+
+        for (Animal animal : animals) {
+            if (animal.getName().equalsIgnoreCase(name)) {
+                animal.displayInfo();
+                animal.makeSound();
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("Animal not found.");
+        }
+
+    }
+
+
+
+}//main class ended
+
