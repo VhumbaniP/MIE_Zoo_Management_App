@@ -72,7 +72,7 @@ public class ZooAppManagemetSystem {
         if (animals.isEmpty()) {
             System.out.println("No animals in the zoo.");
         } else {
-            System.out.println("Animals\n");
+            System.out.println("\nAnimals");
             System.out.println("-------------------");
 
             for (Animal animal : animals) {
@@ -101,7 +101,10 @@ public class ZooAppManagemetSystem {
         } else if (type.equalsIgnoreCase("Bird")) {
             animal = new Bird(name, type);
         } else {
+
+            System.out.println("Unknown animal type. Creating generic animal.");
             animal = new Animal(name, type);
+
         }
 
         animals.add(animal);
