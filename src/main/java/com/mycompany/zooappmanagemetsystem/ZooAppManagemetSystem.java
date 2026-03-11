@@ -75,19 +75,22 @@ public class ZooAppManagemetSystem {
         }
 
         StringBuilder builder = new StringBuilder();
-        builder.append("Animal List\n----------------\n");
+
+        builder.append("Animal List\n");
+        builder.append("----------------\n");
 
         for (Animal animal : animals) {
             builder.append("Name: ").append(animal.getName()).append("\n");
             builder.append("Species: ").append(animal.getSpecies()).append("\n");
-            builder.append("Sound: ");
-            // Call the animal's own makeSound() method and capture output
-            System.out.println(builder.toString());
-            builder.setLength(0); // clear builder for next animal
-            builder.append("\n");
-            animal.makeSound();
+            builder.append("       \n");
         }
 
+        System.out.println(builder.toString());
+
+        // show behaviour (polymorphism)
+        for (Animal animal : animals) {
+            animal.makeSound();
+        }
     }
 
     // Add Animal

@@ -11,7 +11,7 @@ package com.mycompany.zooappmanagemetsystem;
 public class Elephant extends Animal{
 
     public Elephant(String name, String species) {
-        super(name, species);
+        super(name, "Elephant");
     }
     @Override
     public void makeSound() {
